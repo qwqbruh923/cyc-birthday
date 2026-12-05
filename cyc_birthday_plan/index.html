@@ -973,14 +973,18 @@
 
     #game-next-arrow {
       position: absolute;
-      right: 14px;
-      bottom: 136px;
+      right: 16px;
+      left: auto;
+      bottom: auto;
+      top: 50%;
+      margin-top: -24px;
       z-index: 45;
     }
 
     @media (min-width: 640px) {
       #game-next-arrow {
-        right: 26px;
+        right: 24px;
+        left: auto;
         bottom: auto;
         top: 50%;
         margin-top: -24px;
@@ -1235,7 +1239,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 14px 66px 14px 16px;
       pointer-events: none;
     }
 
@@ -1534,10 +1538,11 @@
       50%      { transform: scale(1.16) translateY(-4px); }
     }
 
-    /* Auto-Scroll Floating Control Button */
+    /* Auto-Scroll Floating Control Button (Bottom-Left to avoid Netlify badge) */
     #memory-autoscroll-btn {
       position: fixed;
-      right: 16px;
+      left: 20px;
+      right: auto;
       bottom: 20px;
       z-index: 120;
       opacity: 0;
@@ -2209,6 +2214,177 @@
       font-size: 10px;
     }
 
+    /* Special VIP spawn highlight animation for 「李傲雙」 tile */
+    .g2048-tile-inner.is-vip-spawn {
+      animation: g2048VipPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 26px rgba(52, 211, 153, 0.95), 0 0 42px rgba(253, 224, 71, 0.78) !important;
+      border-color: rgba(253, 224, 71, 0.92);
+    }
+
+    @keyframes g2048VipPop {
+      0%   { opacity: 0; transform: scale(0.15) rotate(-14deg); filter: brightness(1.8); }
+      55%  { opacity: 1; transform: scale(1.24) rotate(5deg); filter: brightness(1.35); }
+      80%  { transform: scale(0.95) rotate(-2deg); filter: brightness(1.1); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+
+    /* ==================== PAGE 6 ROYAL 2x CROWNED 「陳苡晴」 [p611] STICKER (RIGHT SIDE ONLY) ==================== */
+    .p611-royal-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 7;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .p611-royal-entrance {
+      width: 100%;
+      height: 100%;
+      animation: p611Entrance 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes p611Entrance {
+      0%   { opacity: 0; transform: scale(0.2) translateY(36px); }
+      70%  { opacity: 1; transform: scale(1.12) translateY(-6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .p611-royal-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      will-change: transform, filter;
+    }
+
+    .p611-crown {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-7deg);
+      width: 56px;
+      height: 44px;
+      z-index: 4;
+      filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.95)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+      animation: p611CrownBob 2.2s ease-in-out infinite;
+    }
+
+    @media (min-width: 1024px) {
+      .p611-crown {
+        top: -44px;
+        width: 72px;
+        height: 54px;
+      }
+    }
+
+    @keyframes p611CrownBob {
+      0%, 100% { transform: translateX(-50%) rotate(-8deg) translateY(0); }
+      50%      { transform: translateX(-50%) rotate(7deg) translateY(-6px) scale(1.08); }
+    }
+
+    .p611-royal-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      padding: 4px;
+      background: linear-gradient(135deg, #fef08a, #34d399, #f472b6, #fde047);
+      background-size: 240% 240%;
+      animation: gradientShift 3.6s ease infinite;
+      box-shadow: 0 0 32px rgba(253, 224, 71, 0.65), 0 14px 32px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+    }
+
+    .p611-royal-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .p611-name-badge {
+      position: absolute;
+      left: 50%;
+      bottom: -14px;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 3px 13px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.96), rgba(245, 158, 11, 0.96));
+      border: 1.5px solid #ffffff;
+      color: #451a03;
+      font-family: var(--font-noto);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.9), 0 5px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 1024px) {
+      .p611-name-badge {
+        font-size: 15px;
+        padding: 4px 16px;
+        bottom: -16px;
+      }
+    }
+
+    /* Random Special Effects Pool for Royal [p611] Stickers */
+    .p611-fx-float-sway {
+      animation: p611FloatSway 3.1s ease-in-out infinite;
+    }
+    @keyframes p611FloatSway {
+      0%, 100% { transform: translateY(0px) rotate(-5deg) scale(1); filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.55)); }
+      50%      { transform: translateY(-18px) rotate(6deg) scale(1.06); filter: drop-shadow(0 0 32px rgba(52, 211, 153, 0.85)); }
+    }
+
+    .p611-fx-spin-pulse {
+      animation: p611SpinPulse 4.2s ease-in-out infinite;
+    }
+    @keyframes p611SpinPulse {
+      0%   { transform: rotate(0deg) scale(0.96); }
+      50%  { transform: rotate(180deg) scale(1.08); filter: brightness(1.16); }
+      100% { transform: rotate(360deg) scale(0.96); }
+    }
+
+    .p611-fx-bounce-glow {
+      animation: p611BounceGlow 1.75s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+    @keyframes p611BounceGlow {
+      0%, 100% { transform: translateY(0) scale(1, 1); filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.6)); }
+      35%      { transform: translateY(-20px) scale(0.94, 1.09); filter: drop-shadow(0 0 34px rgba(253, 224, 71, 0.95)); }
+      68%      { transform: translateY(2px) scale(1.08, 0.92); }
+    }
+
+    .p611-fx-wobble-shine {
+      animation: p611WobbleShine 2.5s ease-in-out infinite;
+    }
+    @keyframes p611WobbleShine {
+      0%, 100% { transform: rotate(-9deg) scale(1); filter: hue-rotate(0deg) brightness(1.02); }
+      25%      { transform: rotate(8deg) scale(1.07); filter: hue-rotate(18deg) brightness(1.18); }
+      50%      { transform: rotate(-7deg) scale(0.96); filter: hue-rotate(-14deg) brightness(1.06); }
+      75%      { transform: rotate(10deg) scale(1.05); filter: hue-rotate(12deg) brightness(1.14); }
+    }
+
+    /* Page 6 Chimera Family Achievement Modal ("合成獸大家庭") */
+    #chimera-ach-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 255;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 8, 22, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    #chimera-ach-modal.is-open {
+      display: flex;
+    }
+
     /* ==================== PAGE 6: SIDE-MARGIN CHAOTIC STICKERS (p61 - p610) ==================== */
     #page-thanks > header,
     #page-thanks > .g2048-title-wrap,
@@ -2812,8 +2988,8 @@
     }
 
     #credits-bgm-bar {
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 66px;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -2883,7 +3059,8 @@
     }
 
     #credits-play-btn {
-      right: 16px;
+      left: 20px;
+      right: auto;
       bottom: 20px;
     }
 
@@ -3322,6 +3499,236 @@
       border-color: rgba(253, 224, 71, 0.65);
     }
 
+    /* ==================== GLOBAL ACHIEVEMENTS SYSTEM (TOP-RIGHT TROPHY + MODAL) ==================== */
+    #global-trophy-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(44, 24, 72, 0.88), rgba(15, 20, 46, 0.92));
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.32), 0 8px 22px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fde047;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    #global-trophy-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 28px rgba(253, 224, 71, 0.68), 0 10px 26px rgba(0, 0, 0, 0.62);
+    }
+
+    #global-trophy-btn:active {
+      transform: scale(0.93);
+    }
+
+    #global-trophy-btn.has-new {
+      animation: trophyGoldPulse 1.8s ease-in-out infinite;
+    }
+
+    #global-trophy-btn.is-absorbing {
+      animation: trophyAbsorbBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes trophyAbsorbBounce {
+      0%   { transform: scale(1); box-shadow: 0 0 18px rgba(253, 224, 71, 0.45); }
+      38%  { transform: scale(1.28); box-shadow: 0 0 40px rgba(253, 224, 71, 1), 0 0 64px rgba(245, 158, 11, 0.7); }
+      72%  { transform: scale(0.93); }
+      100% { transform: scale(1); box-shadow: 0 0 22px rgba(253, 224, 71, 0.58); }
+    }
+
+    /* GPU-accelerated flying achievement badge + golden sparkles into top-right trophy */
+    .ach-fly-orb {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10020;
+      width: 80px;
+      height: 80px;
+      margin-left: -40px;
+      margin-top: -40px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b, #fde047, #ffffff);
+      box-shadow: 0 0 32px rgba(253, 224, 71, 0.95), 0 0 56px rgba(245, 158, 11, 0.65);
+      pointer-events: none;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .ach-fly-orb img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ach-fly-spark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10019;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fde047 55%, rgba(245, 158, 11, 0) 100%);
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.95);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    @keyframes trophyGoldPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(253, 224, 71, 0.5), 0 0 32px rgba(245, 158, 11, 0.3), 0 8px 20px rgba(0, 0, 0, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(253, 224, 71, 0.95), 0 0 48px rgba(244, 114, 182, 0.55), 0 8px 22px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    #trophy-notify-dot {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: #ef4444;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.95);
+      display: none;
+    }
+
+    #global-trophy-btn.has-new #trophy-notify-dot {
+      display: block;
+    }
+
+    #global-achievements-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 6, 18, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    #global-achievements-modal.is-open {
+      display: flex;
+    }
+
+    .ach-modal-card {
+      position: relative;
+      width: min(94vw, 460px);
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 28px;
+      padding: 24px 20px 22px;
+      background: linear-gradient(155deg, rgba(38, 22, 72, 0.96), rgba(11, 15, 36, 0.97));
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 0 42px rgba(253, 224, 71, 0.25), 0 24px 66px rgba(0, 0, 0, 0.78);
+      animation: bbTraySpawn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ach-item-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ach-item-card.is-locked {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ach-item-card.is-unlocked {
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.14), rgba(244, 114, 182, 0.12));
+      border: 1px solid rgba(253, 224, 71, 0.52);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.16);
+    }
+
+    .ach-thumb-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ach-item-card.is-locked .ach-thumb-box {
+      background: #020617;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.9);
+      color: #1e293b;
+      font-size: 28px;
+      font-weight: 900;
+      text-shadow: 0 0 2px rgba(255, 255, 255, 0.38);
+    }
+
+    .ach-item-card.is-unlocked .ach-thumb-box {
+      padding: 2px;
+      background: linear-gradient(135deg, #fde047, #f472b6, #a855f7);
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.45);
+    }
+
+    .ach-thumb-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ach-reward-img-frame {
+      width: min(64vw, 220px);
+      height: min(64vw, 220px);
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      padding: 4px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b, #f472b6, #fde047);
+      background-size: 220% 220%;
+      animation: gradientShift 4s ease infinite;
+      box-shadow: 0 0 32px rgba(253, 224, 71, 0.55), 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .ach-reward-img-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ach-reward-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .credits-closing-friend {
       font-family: 'Montserrat', var(--font-noto);
       font-size: clamp(26px, 6.8vw, 40px);
@@ -3601,8 +4008,8 @@
     </button>
   </nav>
 
-  <!-- Subtle Restore Button for Pure Viewing Mode -->
-  <button id="restore-ui-btn" type="button" class="absolute bottom-[66px] right-4 z-50 glass-panel px-3.5 py-2 rounded-full text-xs font-bold text-white flex items-center gap-1.5 shadow-lg">
+  <!-- Subtle Restore Button for Pure Viewing Mode (Bottom-Left to avoid Netlify badge) -->
+  <button id="restore-ui-btn" type="button" class="absolute bottom-5 left-5 z-50 glass-panel px-3.5 py-2 rounded-full text-xs font-bold text-white flex items-center gap-1.5 shadow-lg">
     <span>👁️</span>
     <span>顯示工具列</span>
   </button>
@@ -3736,11 +4143,9 @@
         </div>
       </div>
 
-      <!-- Optional local image upload for quick replacement in browser -->
-      <label for="secret-img-upload" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer transition">
-        <input id="secret-img-upload" type="file" accept="image/*" class="hidden" />
-        <span>📷 本地替換成就圖片</span>
-      </label>
+      <p class="text-sm sm:text-base text-amber-100/95 font-bold tracking-wide mt-1 leading-relaxed" style="font-family: var(--font-wenkai);">
+        cyc就算聽日論文ddl都要玩blockblast！
+      </p>
     </div>
 
     <!-- Pure Right-Arrow Button to Page 4 (Appears 1.5s after hidden page opens, no text label) -->
@@ -3901,7 +4306,7 @@
         </p>
       </header>
 
-      <!-- Clean 4 OGG Voice Message Players (No Number Badges) -->
+      <!-- Clean 7 OGG Voice Message Players (msg1 - msg7, No Number Badges) -->
       <div id="voice-cards-list" class="space-y-4">
         <!-- ===== [msg1] 語音祝福 OGG 音檔替換位置：msg1.ogg ===== -->
         <article class="vm-card" data-vm-index="0" data-demo-duration="15">
@@ -3964,6 +4369,66 @@
         <article class="vm-card" data-vm-index="3" data-demo-duration="25">
           <audio class="vm-audio" preload="auto">
             <source src="./msg4.ogg" type="audio/ogg" />
+          </audio>
+          <div class="flex items-center gap-3.5">
+            <button type="button" class="vm-play-btn" aria-label="播放或暫停語音">▶</button>
+            <div class="flex-1 min-w-0 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="vm-waveform" aria-hidden="true"></div>
+                <span class="vm-time text-[11px] sm:text-xs font-bold text-amber-200/90 tabular-nums shrink-0">00:00 / --:--</span>
+              </div>
+              <div class="vm-progress-track" role="slider" aria-label="播放進度">
+                <div class="vm-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== [msg5] 語音祝福 OGG / MP3 音檔替換位置：msg5.ogg ===== -->
+        <article class="vm-card" data-vm-index="4" data-demo-duration="20">
+          <audio class="vm-audio" preload="auto">
+            <source src="./msg5.ogg" type="audio/ogg" />
+            <source src="./msg5.mp3" type="audio/mpeg" />
+          </audio>
+          <div class="flex items-center gap-3.5">
+            <button type="button" class="vm-play-btn" aria-label="播放或暫停語音">▶</button>
+            <div class="flex-1 min-w-0 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="vm-waveform" aria-hidden="true"></div>
+                <span class="vm-time text-[11px] sm:text-xs font-bold text-amber-200/90 tabular-nums shrink-0">00:00 / --:--</span>
+              </div>
+              <div class="vm-progress-track" role="slider" aria-label="播放進度">
+                <div class="vm-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== [msg6] 語音祝福 OGG / MP3 音檔替換位置：msg6.ogg ===== -->
+        <article class="vm-card" data-vm-index="5" data-demo-duration="20">
+          <audio class="vm-audio" preload="auto">
+            <source src="./msg6.ogg" type="audio/ogg" />
+            <source src="./msg6.mp3" type="audio/mpeg" />
+          </audio>
+          <div class="flex items-center gap-3.5">
+            <button type="button" class="vm-play-btn" aria-label="播放或暫停語音">▶</button>
+            <div class="flex-1 min-w-0 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="vm-waveform" aria-hidden="true"></div>
+                <span class="vm-time text-[11px] sm:text-xs font-bold text-amber-200/90 tabular-nums shrink-0">00:00 / --:--</span>
+              </div>
+              <div class="vm-progress-track" role="slider" aria-label="播放進度">
+                <div class="vm-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== [msg7.ogg] 語音祝福 OGG / MP3 音檔替換位置：msg7.ogg ===== -->
+        <article class="vm-card" data-vm-index="6" data-demo-duration="20">
+          <audio class="vm-audio" preload="auto">
+            <source src="./msg7.ogg" type="audio/ogg" />
+            <source src="./msg7.mp3" type="audio/mpeg" />
           </audio>
           <div class="flex items-center gap-3.5">
             <button type="button" class="vm-play-btn" aria-label="播放或暫停語音">▶</button>
@@ -4045,7 +4510,7 @@
 
     <!-- Top Header: BGM Control + Inspiration Credit + Back + Score + Best + Restart -->
     <header class="w-full max-w-[460px] flex flex-col gap-1.5 pt-1">
-      <div class="w-full flex flex-wrap items-center justify-between gap-1.5">
+      <div class="w-full flex flex-wrap items-center justify-between gap-1.5 pr-12 sm:pr-0">
         <div class="g2048-bgm-bar" role="group" aria-label="第六頁背景音樂控制">
           <button id="g2048-bgm-btn" type="button" title="播放 / 靜音背景音樂" aria-label="切換背景音樂靜音">
             <span id="g2048-bgm-icon">🎵</span>
@@ -4078,7 +4543,7 @@
             <div class="text-[10px] text-slate-400 font-bold">分數</div>
             <div id="g2048-score" class="text-sm sm:text-base font-black text-white leading-tight">0</div>
           </div>
-          <div class="glass-panel px-3 py-1 rounded-2xl text-center min-w-[70px]">
+          <div id="g2048-best-card" class="glass-panel px-3 py-1 rounded-2xl text-center min-w-[70px] cursor-pointer active:scale-95 transition select-none">
             <div class="text-[10px] text-amber-300/90 font-bold">最高分</div>
             <div id="g2048-best" class="text-sm sm:text-base font-black text-amber-300 leading-tight">0</div>
           </div>
@@ -4216,7 +4681,7 @@
 
       <div class="credits-block">
         <div class="credits-block-info">
-          <div class="credits-role">邊寫注釋變發癲睇我整網站之人</div>
+          <div class="credits-role">邊寫註釋邊發癲睇我整網站之人</div>
           <div class="credits-name">徐歷奇</div>
         </div>
         <!-- ===== [p62] 徐歷奇媒體替換位置（支援 .png / .jpg / .mov / .mp4） ===== -->
@@ -4362,7 +4827,50 @@
         </div>
       </div>
 
+      <p class="text-sm sm:text-base text-pink-100/95 font-bold tracking-wide mb-5 leading-relaxed" style="font-family: var(--font-wenkai);">
+        快啲試晒呢個網網站每一個功能
+      </p>
+
       <button id="stage-secret-close-btn" type="button" class="w-full py-2.5 px-6 rounded-full text-sm font-black text-white bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500 hover:brightness-110 active:scale-95 transition shadow-lg">
+        收下成就 ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 6 CHIMERA ACHIEVEMENT MODAL ("合成獸大家庭" [p611]) ==================== -->
+  <div id="chimera-ach-modal" role="dialog" aria-modal="true" aria-label="合成獸大家庭成就彈窗" aria-hidden="true">
+    <div class="opening-luck-card">
+      <button id="chimera-ach-close-x" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition" aria-label="關閉彈窗">
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-[11px] font-black text-amber-200 tracking-widest mb-3">
+        <span>✨</span>
+        <span>獲得成就</span>
+        <span>✨</span>
+      </div>
+
+      <h3 class="text-2xl sm:text-3xl font-black text-amber-100 tracking-wide mb-4 drop-shadow-[0_0_18px_rgba(253,224,71,0.8)]">
+        <span class="emoji-native">👑</span> 合成獸大家庭 <span class="emoji-native">👑</span>
+      </h3>
+
+      <!-- ===== [p611] 成就「合成獸大家庭」圖片替換位置（優先讀取 p611.png，後備 p611.jpg） ===== -->
+      <div class="opening-luck-img-frame">
+        <div class="opening-luck-img-inner">
+          <img
+            id="chimera-ach-img"
+            src="./p611.png"
+            onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='./p611.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22280%22 viewBox=%220 0 280 280%22%3E%3Cdefs%3E%3ClinearGradient id=%22ch%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%2334d399%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23fde047%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22280%22 height=%22280%22 fill=%22url(%23ch)%22/%3E%3Ctext x=%22140%22 y=%22138%22 text-anchor=%22middle%22 font-size=%2264%22%3E%F0%9F%91%91%3C/text%3E%3Ctext x=%22140%22 y=%22192%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22%3E%5Bp611%5D%3C/text%3E%3C/svg%3E';}"
+            alt="合成獸大家庭成就圖片 [p611]"
+          />
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base text-amber-100/95 font-bold tracking-wide mb-5 leading-relaxed" style="font-family: var(--font-wenkai);">
+        你估吓cyc去咗邊
+      </p>
+
+      <button id="chimera-ach-close-btn" type="button" class="w-full py-2.5 px-6 rounded-full text-sm font-black text-amber-950 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_22px_rgba(253,224,71,0.5)]">
         收下成就 ✨
       </button>
     </div>
@@ -4516,6 +5024,80 @@
 
       <button id="quick-jump-close-btn" type="button" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 active:scale-95 transition">
         關閉選單
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL TOP-RIGHT TROPHY BUTTON (ALL PAGES 1 - 7) ==================== -->
+  <button id="global-trophy-btn" type="button" aria-label="開啟全域成就列表" title="查看已收集成就">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(253, 224, 71, 0.22)" />
+    </svg>
+    <span id="trophy-notify-dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ==================== GLOBAL ACHIEVEMENTS MODAL ==================== -->
+  <div id="global-achievements-modal" role="dialog" aria-modal="true" aria-label="全域成就收集列表" aria-hidden="true">
+    <div class="ach-modal-card">
+      <button id="ach-modal-close-x" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition" aria-label="關閉成就彈窗">
+        ✕
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-[11px] font-black text-amber-200 tracking-widest mb-2 uppercase">
+          <span class="emoji-native">🏆</span>
+          <span>ACHIEVEMENTS</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-white">生日隱藏成就圖鑑</h3>
+        <p id="ach-progress-label" class="text-xs text-amber-200/90 font-bold mt-1">已解鎖 1 / 4 個成就</p>
+      </div>
+
+      <!-- 3 Achievement Cards (Rendered dynamically with silhouette/question-mark for locked items) -->
+      <div id="ach-list-container" class="space-y-2.5 mb-5"></div>
+
+      <!-- Teaser shown while < 4 unlocked -->
+      <div id="ach-locked-teaser" class="rounded-2xl bg-slate-950/75 border border-white/10 px-4 py-3 text-center mb-4">
+        <p class="text-xs text-slate-400 font-bold">
+          <span class="emoji-native">🔒</span> 集齊全部 4 個成就，即解鎖限定終極獎勵！
+        </p>
+      </div>
+
+      <!-- Ultimate Reward Block (Automatically unlocked when all 3 achievements are collected) -->
+      <div id="ach-ultimate-reward" class="hidden rounded-2xl bg-gradient-to-b from-amber-400/15 via-pink-500/12 to-purple-600/15 border border-amber-300/55 p-4 text-center mb-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-300/20 border border-amber-200/55 text-[11px] font-black text-amber-100 tracking-wider mb-3">
+          <span class="emoji-native">🎉</span>
+          <span>全成就達成・終極獎勵解鎖！</span>
+        </div>
+
+        <!-- ===== [image 18] 集齊全部 3 個成就終極獎勵圖片替換位置（優先讀取資料夾內 image 18.png，並後備 image_18.jpg / image 18.jpg） ===== -->
+        <div class="ach-reward-img-frame">
+          <div class="ach-reward-img-inner">
+            <img
+              id="ach-reward-img"
+              src="./image%2018.png"
+              onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='./image_18.jpg';}else if(!this.dataset.t2){this.dataset.t2='1';this.src='./image%2018.jpg';}else if(!this.dataset.t3){this.dataset.t3='1';this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Cdefs%3E%3ClinearGradient id=%22r%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22260%22 height=%22260%22 fill=%22url(%23r)%22/%3E%3Ctext x=%22130%22 y=%22126%22 text-anchor=%22middle%22 font-size=%2258%22%3E%F0%9F%8E%81%3C/text%3E%3Ctext x=%22130%22 y=%22176%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22%3E%5Bimage 18%5D%3C/text%3E%3C/svg%3E';}"
+              alt="全成就終極獎勵圖片 [image 18]"
+            />
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-amber-100 font-bold tracking-wide mb-3.5 leading-relaxed" style="font-family: var(--font-wenkai);">
+          恭喜cyc獲得一個icon，快啲去IG細ac換咗佢
+        </p>
+
+        <button id="ach-download-btn" type="button" class="w-full py-2.5 px-5 rounded-full text-sm font-black text-amber-950 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 hover:brightness-110 active:scale-95 transition shadow-[0_0_22px_rgba(253,224,71,0.5)] inline-flex items-center justify-center gap-2">
+          <span class="emoji-native">⬇️</span>
+          <span>下載圖片</span>
+        </button>
+      </div>
+
+      <button id="ach-modal-close-btn" type="button" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-bold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/15 active:scale-95 transition">
+        關閉
       </button>
     </div>
   </div>
@@ -5284,23 +5866,39 @@
       const giftLid = document.getElementById('gift-lid');
       const candleFlame = document.getElementById('candle-flame');
       const openingLuckModal = document.getElementById('opening-luck-modal');
+      const openingLuckImg = document.getElementById('opening-luck-img');
       const openingLuckCloseBtn = document.getElementById('opening-luck-close-btn');
       const openingLuckCloseX = document.getElementById('opening-luck-close-x');
       let hasOpenedGift = false;
+      let openingLuckAbsorbed = false;
 
-      function closeOpeningLuckModal() {
+      function closeOpeningLuckModal(skipFlyAnim = false) {
+        const wasOpen = openingLuckModal.classList.contains('is-open');
+        let startRect = null;
+        if (wasOpen && !skipFlyAnim && !openingLuckAbsorbed && openingLuckImg) {
+          startRect = openingLuckImg.getBoundingClientRect();
+        }
         openingLuckModal.classList.remove('is-open');
         openingLuckModal.setAttribute('aria-hidden', 'true');
+
+        if (wasOpen && !skipFlyAnim && !openingLuckAbsorbed && typeof animateAchievementIntoTrophy === 'function') {
+          openingLuckAbsorbed = true;
+          const imgSrc = (openingLuckImg && (openingLuckImg.currentSrc || openingLuckImg.src)) || './image%2017.png';
+          animateAchievementIntoTrophy(startRect, imgSrc);
+        }
       }
 
-      openingLuckCloseBtn.addEventListener('click', closeOpeningLuckModal);
-      openingLuckCloseX.addEventListener('click', closeOpeningLuckModal);
+      openingLuckCloseBtn.addEventListener('click', () => closeOpeningLuckModal(false));
+      openingLuckCloseX.addEventListener('click', () => closeOpeningLuckModal(false));
       openingLuckModal.addEventListener('click', (e) => {
-        if (e.target === openingLuckModal) closeOpeningLuckModal();
+        if (e.target === openingLuckModal) closeOpeningLuckModal(false);
       });
 
       // Pop up the "歐皇運氣" achievement card 0.3s after entering Page 1
       setTimeout(() => {
+        if (typeof unlockGlobalAchievement === 'function') {
+          unlockGlobalAchievement('luck', true);
+        }
         if (!hasOpenedGift) {
           openingLuckModal.classList.add('is-open');
           openingLuckModal.setAttribute('aria-hidden', 'false');
@@ -5781,23 +6379,39 @@
       const pureModeBtn = document.getElementById('pure-mode-btn');
       const restoreUiBtn = document.getElementById('restore-ui-btn');
       const stageSecretModal = document.getElementById('stage-secret-modal');
+      const stageSecretImg = document.getElementById('stage-secret-img');
       const stageSecretCloseBtn = document.getElementById('stage-secret-close-btn');
       const stageSecretCloseX = document.getElementById('stage-secret-close-x');
 
       // Page 2 Hidden Achievement: track clicks on all 4 buttons (加字/加相, 無重力, 紙花, 放氣球)
       const stageBtnClickedSet = new Set();
       let stageSecretUnlocked = false;
+      let stageSecretAbsorbed = false;
 
       function openStageSecretModal() {
         stageSecretModal.classList.add('is-open');
         stageSecretModal.setAttribute('aria-hidden', 'false');
+        if (typeof unlockGlobalAchievement === 'function') {
+          unlockGlobalAchievement('stage');
+        }
         playCelebrationSound();
         fireMultiWaveConfetti();
       }
 
       function closeStageSecretModal() {
+        const wasOpen = stageSecretModal.classList.contains('is-open');
+        let startRect = null;
+        if (wasOpen && !stageSecretAbsorbed && stageSecretImg) {
+          startRect = stageSecretImg.getBoundingClientRect();
+        }
         stageSecretModal.classList.remove('is-open');
         stageSecretModal.setAttribute('aria-hidden', 'true');
+
+        if (wasOpen && !stageSecretAbsorbed && typeof animateAchievementIntoTrophy === 'function') {
+          stageSecretAbsorbed = true;
+          const imgSrc = (stageSecretImg && (stageSecretImg.currentSrc || stageSecretImg.src)) || './image-circle-15.png';
+          animateAchievementIntoTrophy(startRect, imgSrc);
+        }
       }
 
       function recordStageButtonClick(key) {
@@ -5993,10 +6607,10 @@
       const hiddenAchievementPage = document.getElementById('hidden-achievement-page');
       const hiddenNextArrow = document.getElementById('hidden-next-arrow');
       const secretAchievementImg = document.getElementById('secret-achievement-img');
-      const secretImgUpload = document.getElementById('secret-img-upload');
       const pageMemoryEl = document.getElementById('page-memory');
       const memoryBackBtn = document.getElementById('memory-back-btn');
       let hiddenArrowTimer = null;
+      let blockblastAchAbsorbed = false;
 
       // Shatter particle system for cleared blocks
       let bbShards = [];
@@ -6174,6 +6788,20 @@
           hiddenAchievementPage.setAttribute('aria-hidden', 'false');
           hiddenNextArrow.classList.remove('is-visible');
           document.body.classList.add('entrance-locked');
+
+          if (typeof unlockGlobalAchievement === 'function') {
+            unlockGlobalAchievement('blockblast');
+          }
+
+          // Fly Block Blast achievement badge into top-right trophy smoothly shortly after reveal
+          setTimeout(() => {
+            if (!blockblastAchAbsorbed && hiddenAchievementPage.classList.contains('is-open') && typeof animateAchievementIntoTrophy === 'function') {
+              blockblastAchAbsorbed = true;
+              const rect = secretAchievementImg ? secretAchievementImg.getBoundingClientRect() : null;
+              const imgSrc = (secretAchievementImg && (secretAchievementImg.currentSrc || secretAchievementImg.src)) || './image%2013.png';
+              animateAchievementIntoTrophy(rect, imgSrc);
+            }
+          }, 950);
 
           playCelebrationSound();
           if (typeof confetti === 'function') {
@@ -6808,18 +7436,16 @@
       }
 
       gameNextArrow.addEventListener('click', () => openMemoryPage(false));
-      hiddenNextArrow.addEventListener('click', () => openMemoryPage(true));
-      memoryBackBtn.addEventListener('click', closeMemoryPage);
-
-      secretImgUpload.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          secretAchievementImg.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+      hiddenNextArrow.addEventListener('click', () => {
+        if (!blockblastAchAbsorbed && typeof animateAchievementIntoTrophy === 'function') {
+          blockblastAchAbsorbed = true;
+          const rect = secretAchievementImg ? secretAchievementImg.getBoundingClientRect() : null;
+          const imgSrc = (secretAchievementImg && (secretAchievementImg.currentSrc || secretAchievementImg.src)) || './image%2013.png';
+          animateAchievementIntoTrophy(rect, imgSrc);
+        }
+        openMemoryPage(true);
       });
+      memoryBackBtn.addEventListener('click', closeMemoryPage);
 
       /* =========================================================
        * 15. PAGE 4 BOTTOM 3s DWELL -> IMAGE 14 SPIN -> PAGE 5 VOICES
@@ -6903,49 +7529,86 @@
         spinOverlay.style.opacity = '1';
         spinOverlay.classList.add('is-active');
         spinOverlay.setAttribute('aria-hidden', 'false');
+        // No flash-glow transition: keep flash veil completely hidden
         spinFlashVeil.style.opacity = '0';
         spinImgWrap.style.opacity = '1';
+        spinImgWrap.style.filter = '';
+        spinImgWrap.style.webkitMaskImage = '';
+        spinImgWrap.style.maskImage = '';
         playTurboSpinSound();
 
-        const duration = 2000;
+        const duration = 2650;
         const startTs = performance.now();
-        const startX = -window.innerWidth * 0.28;
-        const endX = window.innerWidth * 1.18;
+        const W = window.innerWidth;
+        const startX = -W * 0.24;
+        const rightX = W * 0.84;
+        const centerX = W * 0.5;
+        let voicesOpenedMidDissolve = false;
 
         function animateSpin(now) {
           const t = Math.min(1, (now - startTs) / duration);
-          // Smooth left-to-right glide across screen center
-          const moveEase = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-          const x = startX + (endX - startX) * moveEase;
+          let x;
+          let deg;
+          let scale;
 
-          // Continuously accelerating high-speed 360deg rotation (0 -> 2880deg)
-          const deg = 2880 * Math.pow(t, 2.3);
+          if (t < 0.48) {
+            // Phase 1: Spin briskly from left across to the right side
+            const p = t / 0.48;
+            const ease1 = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            x = startX + (rightX - startX) * ease1;
+            deg = 1440 * Math.pow(p, 1.85);
+            scale = 0.26 + 0.62 * Math.pow(p, 1.05);
+          } else if (t < 0.74) {
+            // Phase 2: Smoothly glide & spin back into exact viewport center
+            const p = (t - 0.48) / 0.26;
+            const ease2 = 1 - Math.pow(1 - p, 3);
+            x = rightX + (centerX - rightX) * ease2;
+            deg = 1440 + 720 * ease2;
+            scale = 0.88 + 0.1 * ease2;
+          } else {
+            // Phase 3: Centered gradient dissolve-out into Page 5 (no bright flash)
+            const p = (t - 0.74) / 0.26;
+            const ease3 = p * p * (3 - 2 * p);
+            x = centerX;
+            deg = 2160 + 90 * ease3;
+            scale = 0.98 + 0.1 * ease3;
 
-          // Scale up smoothly from small (0.24) to ~3/4 of the viewport (scale 1.0 = 75vmin) at climax
-          const scale = 0.24 + 0.78 * Math.pow(t, 1.15);
+            // Open Page 5 underneath right as dissolve begins so fade-out reveals Page 5 cleanly
+            if (!voicesOpenedMidDissolve) {
+              voicesOpenedMidDissolve = true;
+              reopenVoicesBtn.classList.remove('hidden');
+              openVoicesPage();
+            }
+
+            // Radial gradient dissolve mask + soft fade & gentle blur
+            const innerStop = Math.max(0, (1 - ease3) * 68);
+            const outerStop = Math.max(0, (1 - ease3) * 105);
+            const maskGrad = `radial-gradient(circle, rgba(0,0,0,1) ${innerStop.toFixed(1)}%, rgba(0,0,0,0) ${outerStop.toFixed(1)}%)`;
+            spinImgWrap.style.webkitMaskImage = maskGrad;
+            spinImgWrap.style.maskImage = maskGrad;
+            spinImgWrap.style.opacity = String(Math.max(0, 1 - ease3));
+            spinImgWrap.style.filter = `blur(${(ease3 * 6).toFixed(1)}px)`;
+            spinOverlay.style.opacity = String(Math.max(0, 1 - ease3));
+          }
 
           spinImgWrap.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)}) rotate(${deg.toFixed(1)}deg)`;
-
-          // Smooth fade-out & light veil near climax into Page 5
-          if (t > 0.72) {
-            const outT = (t - 0.72) / 0.28;
-            spinFlashVeil.style.opacity = String(Math.min(0.95, outT * outT));
-            spinImgWrap.style.opacity = String(Math.max(0, 1 - outT * 1.15));
-          }
 
           if (t < 1) {
             requestAnimationFrame(animateSpin);
           } else {
-            reopenVoicesBtn.classList.remove('hidden');
-            openVoicesPage();
-            spinOverlay.style.opacity = '0';
-            setTimeout(() => {
-              spinOverlay.classList.remove('is-active');
-              spinOverlay.setAttribute('aria-hidden', 'true');
-              spinFlashVeil.style.opacity = '0';
-              spinImgWrap.style.opacity = '1';
-              spinTransitionRunning = false;
-            }, 460);
+            if (!voicesOpenedMidDissolve) {
+              reopenVoicesBtn.classList.remove('hidden');
+              openVoicesPage();
+            }
+            spinOverlay.classList.remove('is-active');
+            spinOverlay.setAttribute('aria-hidden', 'true');
+            spinOverlay.style.opacity = '1';
+            spinFlashVeil.style.opacity = '0';
+            spinImgWrap.style.opacity = '1';
+            spinImgWrap.style.filter = '';
+            spinImgWrap.style.webkitMaskImage = '';
+            spinImgWrap.style.maskImage = '';
+            spinTransitionRunning = false;
           }
         }
 
@@ -7230,15 +7893,20 @@
       let cannonFireInterval = null;
       let cannonFinishTimer = null;
 
+      // Track all 7 voice messages (msg1 - msg7); only launch Page 6 finale once ALL 7 are completed
       function markVoiceCompleted(vmIndex, cardEl) {
         vmCompletedSet.add(vmIndex);
         cardEl.classList.add('is-completed');
-        if (vmCompletedSet.size >= vmCards.length && !cannonFinaleRunning) {
+        const totalVoices = vmCards.length; // 7 voice messages (msg1 ~ msg7)
+        if (vmCompletedSet.size >= totalVoices && !cannonFinaleRunning) {
+          showVmToast(`🎉 全部 ${totalVoices} 條語音聽完啦！準備驚喜轉場…`);
           setTimeout(() => {
             if (voicesIsOpen && !cannonFinaleRunning) {
               startDualCannonFinale();
             }
           }, 680);
+        } else if (vmCompletedSet.size < totalVoices) {
+          showVmToast(`✨ 已聽完 ${vmCompletedSet.size} / ${totalVoices} 條語音`);
         }
       }
 
@@ -7255,6 +7923,55 @@
         }
       });
 
+      /* =========================================================
+       * 16B. 「水靈靈」圓形人像碰撞與禮炮音效引擎（Web Audio 合成＋自訂音檔替換位）
+       * ========================================================= */
+      // ===== 若想改用外部水滴碰撞音效檔，可於此填入路徑（例如 './water_pop.mp3'）；留空則使用內建水靈靈合成音效 =====
+      const CANNON_COLLISION_SFX_URL = '';
+      const CANNON_WATER_SFX_COOLDOWN_MS = 52; // 碰撞音效冷卻時間（毫秒），避免密集碰撞爆音刺耳
+      const CANNON_WATER_MAX_VOICES = 7;       // 同時發聲上限，保持清脆通透不重疊爆音
+
+      let cannonAudioCtx = null;
+      let cannonMasterGain = null;
+      let cannonLastCollisionSfxAt = 0;
+      let cannonActiveVoices = 0;
+
+      function ensureCannonAudio() {
+        try {
+          if (!cannonAudioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            cannonAudioCtx = new AudioCtx();
+            const comp = cannonAudioCtx.createDynamicsCompressor();
+            comp.threshold.setValueAtTime(-16, cannonAudioCtx.currentTime);
+            comp.knee.setValueAtTime(18, cannonAudioCtx.currentTime);
+            comp.ratio.setValueAtTime(6, cannonAudioCtx.currentTime);
+            comp.attack.setValueAtTime(0.004, cannonAudioCtx.currentTime);
+            comp.release.setValueAtTime(0.09, cannonAudioCtx.currentTime);
+
+            cannonMasterGain = cannonAudioCtx.createGain();
+            cannonMasterGain.gain.setValueAtTime(0.85, cannonAudioCtx.currentTime);
+            cannonMasterGain.connect(comp);
+            comp.connect(cannonAudioCtx.destination);
+          }
+          if (cannonAudioCtx.state === 'suspended') {
+            cannonAudioCtx.resume().catch(() => {});
+          }
+          return cannonAudioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function closeCannonAudio() {
+        if (cannonAudioCtx) {
+          try { cannonAudioCtx.close(); } catch (_) {}
+          cannonAudioCtx = null;
+          cannonMasterGain = null;
+          cannonActiveVoices = 0;
+        }
+      }
+
       function cleanupCannonPhysics() {
         clearInterval(cannonFireInterval);
         clearTimeout(cannonFinishTimer);
@@ -7265,10 +7982,12 @@
           cannonRafId = null;
         }
         if (cannonEngine) {
+          Events.off(cannonEngine, 'collisionStart');
           Composite.clear(cannonEngine.world, false);
           Engine.clear(cannonEngine);
           cannonEngine = null;
         }
+        closeCannonAudio();
         cannonStageEl.innerHTML = '';
       }
 
@@ -7277,22 +7996,91 @@
         setTimeout(() => el.classList.remove('is-recoiling'), 95);
       }
 
+      // 禮炮發射：輕快氣泡「啵」聲
       function playCannonPopSound() {
+        const ctx = ensureCannonAudio();
+        if (!ctx || !cannonMasterGain) return;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(220 + Math.random() * 110, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(75, ctx.currentTime + 0.08);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+          const base = 240 + Math.random() * 110;
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 2.15, now + 0.055);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.11);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.115);
           osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.1);
+          gain.connect(cannonMasterGain);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } catch (_) {}
+      }
+
+      // 圖片／圓形人像碰撞：「水靈靈」清脆水滴彈跳＋晶瑩泛音音效（附冷卻與力度分層）
+      const WATER_PENTATONIC_HZ = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+      function playWaterDropletCollisionSound(impactSpeed = 5, isBallToBall = true) {
+        const nowMs = performance.now();
+        if (nowMs - cannonLastCollisionSfxAt < CANNON_WATER_SFX_COOLDOWN_MS) return;
+        if (cannonActiveVoices >= CANNON_WATER_MAX_VOICES) return;
+        cannonLastCollisionSfxAt = nowMs;
+
+        // Optional external custom audio file hook
+        if (CANNON_COLLISION_SFX_URL) {
+          try {
+            const clip = new Audio(CANNON_COLLISION_SFX_URL);
+            clip.volume = Math.min(0.45, 0.14 + Math.min(impactSpeed, 18) * 0.016);
+            clip.play().catch(() => {});
+            return;
+          } catch (_) {}
+        }
+
+        const ctx = ensureCannonAudio();
+        if (!ctx || !cannonMasterGain) return;
+        try {
+          const t = ctx.currentTime;
+          const intensity = Math.max(0.25, Math.min(1, (impactSpeed - 1.5) / 14));
+          // Pick bright pentatonic note so rapid collisions cascade musically like sparkling water droplets
+          const noteIdx = Math.floor(Math.random() * WATER_PENTATONIC_HZ.length);
+          const startFreq = WATER_PENTATONIC_HZ[noteIdx] * (isBallToBall ? (0.94 + Math.random() * 0.14) : 0.82);
+          const peakFreq = startFreq * (1.72 + Math.random() * 0.34); // Minnaert upward bubble chirp = "水靈靈"
+          const dur = 0.075 + Math.random() * 0.045;
+          const vol = (isBallToBall ? 0.068 : 0.042) * (0.45 + intensity * 0.55);
+
+          cannonActiveVoices += 1;
+
+          // Layer 1: Primary liquid bubble upward sweep ("啵／滴答")
+          const osc1 = ctx.createOscillator();
+          const g1 = ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(startFreq, t);
+          osc1.frequency.exponentialRampToValueAtTime(peakFreq, t + dur * 0.72);
+          g1.gain.setValueAtTime(0.001, t);
+          g1.gain.linearRampToValueAtTime(vol, t + 0.008);
+          g1.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc1.connect(g1);
+          g1.connect(cannonMasterGain);
+          osc1.start(t);
+          osc1.stop(t + dur + 0.01);
+          osc1.onended = () => { cannonActiveVoices = Math.max(0, cannonActiveVoices - 1); };
+
+          // Layer 2: Crisp crystalline droplet overtone sparkle (on lively collisions)
+          if (intensity > 0.36) {
+            const osc2 = ctx.createOscillator();
+            const g2 = ctx.createGain();
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(peakFreq * 1.48, t + 0.004);
+            osc2.frequency.exponentialRampToValueAtTime(peakFreq * 1.92, t + 0.048);
+            g2.gain.setValueAtTime(0.001, t + 0.004);
+            g2.gain.linearRampToValueAtTime(vol * 0.34, t + 0.01);
+            g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.055);
+            osc2.connect(g2);
+            g2.connect(cannonMasterGain);
+            osc2.start(t + 0.004);
+            osc2.stop(t + 0.062);
+          }
         } catch (_) {}
       }
 
@@ -7302,6 +8090,7 @@
         preloadCircleCannonPool();
         stopAllVoiceCards();
         cleanupCannonPhysics();
+        ensureCannonAudio();
 
         cannonOverlay.classList.add('is-active');
         cannonOverlay.setAttribute('aria-hidden', 'false');
@@ -7315,6 +8104,25 @@
           gravity: { x: 0, y: 1.05, scale: 0.001 }
         });
         const cWorld = cannonEngine.world;
+
+        // Bind Matter.js collisionStart listener -> sparkling "水靈靈" water-droplet bounce sounds
+        Events.on(cannonEngine, 'collisionStart', (event) => {
+          let strongestSpeed = 0;
+          let strongestIsBallPair = false;
+          for (let i = 0; i < event.pairs.length; i++) {
+            const pair = event.pairs[i];
+            const dvx = pair.bodyA.velocity.x - pair.bodyB.velocity.x;
+            const dvy = pair.bodyA.velocity.y - pair.bodyB.velocity.y;
+            const relSpeed = Math.hypot(dvx, dvy);
+            if (relSpeed > strongestSpeed) {
+              strongestSpeed = relSpeed;
+              strongestIsBallPair = !pair.bodyA.isStatic && !pair.bodyB.isStatic;
+            }
+          }
+          if (strongestSpeed >= 2.2) {
+            playWaterDropletCollisionSound(strongestSpeed, strongestIsBallPair);
+          }
+        });
 
         // 4 enclosing walls so fired portraits collide, bounce, push, and pile up to fill viewport
         const wallOpts = { isStatic: true, restitution: 0.45, friction: 0.18 };
@@ -7493,6 +8301,8 @@
         { name: '吳晞彤', bg: 'linear-gradient(135deg, #c084fc 0%, #7e22ce 100%)', color: '#ffffff', glow: '0 0 14px rgba(192,132,252,0.45)' },
         { name: '秦始皇', bg: 'linear-gradient(135deg, #fde047 0%, #ca8a04 100%)', color: '#1e1b4b', glow: '0 0 16px rgba(253,224,71,0.55)' },
         { name: '李白',   bg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)', color: '#ffffff', glow: '0 0 18px rgba(56,189,248,0.6)' },
+        // ===== 「李傲雙」專屬方塊（Lv.9，對應基礎分值 2^9 = 512；兩個「李傲雙」可合併升級為 Lv.10「司馬遷」）=====
+        // 可透過正常合成（雙「李白」）或連點「最高分」3 次（800ms 內）生成，並觸發左右 2 倍大皇冠 [p611] 與成就「合成獸大家庭」
         { name: '李傲雙', bg: 'linear-gradient(135deg, #34d399 0%, #047857 100%)', color: '#ffffff', glow: '0 0 18px rgba(52,211,153,0.6)' },
         { name: '司馬遷', bg: 'linear-gradient(135deg, #ec4899 0%, #6366f1 100%)', color: '#ffffff', glow: '0 0 22px rgba(236,72,153,0.65)' },
         { name: '屈原',   bg: 'linear-gradient(135deg, #fde047 0%, #f472b6 50%, #38bdf8 100%)', color: '#ffffff', glow: '0 0 28px rgba(253,224,71,0.9)' }
@@ -7502,8 +8312,13 @@
       const g2048BoardEl = document.getElementById('g2048-board');
       const g2048TileLayerEl = document.getElementById('g2048-tile-layer');
       const g2048ScoreCardEl = document.getElementById('g2048-score-card');
+      const g2048BestCardEl = document.getElementById('g2048-best-card');
       const g2048ScoreEl = document.getElementById('g2048-score');
       const g2048BestEl = document.getElementById('g2048-best');
+      const chimeraAchModal = document.getElementById('chimera-ach-modal');
+      const chimeraAchImg = document.getElementById('chimera-ach-img');
+      const chimeraAchCloseBtn = document.getElementById('chimera-ach-close-btn');
+      const chimeraAchCloseX = document.getElementById('chimera-ach-close-x');
       const g2048RestartBtn = document.getElementById('g2048-restart-btn');
       const g2048GameoverOverlay = document.getElementById('g2048-gameover-overlay');
       const g2048MaxCharEl = document.getElementById('g2048-max-char');
@@ -7553,6 +8368,8 @@
 
         if (level >= 11) {
           inner.classList.add('is-legendary');
+        } else if (animType === 'vip') {
+          inner.classList.add('is-vip-spawn');
         } else if (animType === 'new') {
           inner.classList.add('is-new');
         } else if (animType === 'merged') {
@@ -7754,6 +8571,7 @@
           g2048AnimTimer = null;
 
           // Finalize merges with scale pop animation (1 -> 1.18 -> 1)
+          let hitLiAoShuang = false;
           pendingMerges.forEach((m) => {
             m.a.el.remove();
             m.b.el.remove();
@@ -7762,6 +8580,9 @@
             // Unlock & persistently paste newly synthesized character sticker ([p62] ~ [p610])
             if (m.nextLv >= 1 && m.nextLv <= 10) {
               unlockG2048Deco(m.nextLv);
+            }
+            if (m.nextLv === 9) {
+              hitLiAoShuang = true;
             }
           });
 
@@ -7774,6 +8595,10 @@
           spawnG2048Tile();
           syncG2048Chain();
           g2048Animating = false;
+
+          if (hitLiAoShuang) {
+            onLiAoShuangObtained();
+          }
 
           if (hitQuYuan && !g2048QuYuanShown) {
             setTimeout(() => openQuYuanModal(), 260);
@@ -7811,7 +8636,12 @@
 
       // Keyboard Arrow & WASD Controls (active only while Page 6 is open)
       window.addEventListener('keydown', (e) => {
-        if (!g2048IsOpen || g2048QuYuanModalOpen || creditsIsOpen) return;
+        if (chimeraAchModalOpen && e.key === 'Escape') {
+          e.preventDefault();
+          closeChimeraAchModal();
+          return;
+        }
+        if (!g2048IsOpen || g2048QuYuanModalOpen || chimeraAchModalOpen || creditsIsOpen) return;
         const keyMap = {
           ArrowUp: 'up',
           ArrowDown: 'down',
@@ -7836,7 +8666,7 @@
       // Touch & Mouse Swipe Controls on 4x4 Board Shell
       let g2048SwipeStart = null;
       g2048BoardShellEl.addEventListener('pointerdown', (e) => {
-        if (!g2048IsOpen || g2048IsGameOver || g2048QuYuanModalOpen || g2048Animating) return;
+        if (!g2048IsOpen || g2048IsGameOver || g2048QuYuanModalOpen || chimeraAchModalOpen || g2048Animating) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         g2048SwipeStart = { id: e.pointerId, x: e.clientX, y: e.clientY };
         try { g2048BoardShellEl.setPointerCapture(e.pointerId); } catch (_) {}
@@ -7908,6 +8738,247 @@
           spawnTestSiMaQian();
         }
       });
+
+      // ===== 連續點擊「最高分」3 次（800ms 內）→ 生成專屬「李傲雙」(Lv.9) 方塊＋右側 2x 皇冠「陳苡晴」[p611]＋解鎖「合成獸大家庭」成就 =====
+      let g2048BestClicks = [];
+      let chimeraAchShown = false;
+      let chimeraAchModalOpen = false;
+      let chimeraAchAbsorbed = false;
+      // 單一右側物理實體：「陳苡晴」([p611])，高質量主導慣性，碰撞時將其他貼圖向外彈飛
+      let chenYiQingRoyal = null;
+      let p611LastBounceSfxAt = 0;
+
+      const P611_ROYAL_FX_CLASSES = [
+        'p611-fx-float-sway',
+        'p611-fx-spin-pulse',
+        'p611-fx-bounce-glow',
+        'p611-fx-wobble-shine'
+      ];
+
+      function clearChenYiQingRoyal() {
+        if (chenYiQingRoyal && chenYiQingRoyal.el) {
+          try { chenYiQingRoyal.el.remove(); } catch (_) {}
+        }
+        chenYiQingRoyal = null;
+      }
+
+      // ===== [p611]「陳苡晴」：僅於畫面右側生成（約 2 倍尺寸、附金色皇冠、名稱標籤、隨機特效與高質量碰撞物理）=====
+      function spawnChenYiQingRoyal() {
+        clearChenYiQingRoyal();
+        if (!g2048IsOpen) return;
+
+        const W = window.innerWidth;
+        const size = W >= 1024 ? 204 : (W >= 640 ? 158 : 112);
+        const zone = getP6SafeZone('right', size);
+        const initX = Math.max(zone.minX, Math.min(zone.maxX, (zone.minX + zone.maxX) * 0.5));
+        const initY = Math.max(zone.minY, Math.min(zone.maxY, window.innerHeight * 0.5 - size * 0.5));
+
+        const crownSvg = `
+          <svg class="p611-crown" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="p611CrownGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="48%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 46L14 18L30 31L40 10L50 31L66 18L72 46H8Z" fill="url(#p611CrownGold)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="8" y="46" width="64" height="8" rx="4" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
+            <circle cx="40" cy="9" r="4.5" fill="#fef08a" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="14" cy="17" r="3.8" fill="#f472b6" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="66" cy="17" r="3.8" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="40" cy="36" r="4" fill="#ec4899"/>
+          </svg>
+        `;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'p611-royal-wrap';
+        wrap.dataset.characterName = '陳苡晴';
+        wrap.dataset.assetTag = '[p611]';
+        wrap.style.width = `${size}px`;
+        wrap.style.height = `${size}px`;
+        wrap.style.transform = `translate3d(${initX.toFixed(1)}px, ${initY.toFixed(1)}px, 0)`;
+
+        const entrance = document.createElement('div');
+        entrance.className = 'p611-royal-entrance';
+
+        const body = document.createElement('div');
+        const fxClass = P611_ROYAL_FX_CLASSES[Math.floor(Math.random() * P611_ROYAL_FX_CLASSES.length)];
+        body.className = `p611-royal-body ${fxClass}`;
+        body.innerHTML = crownSvg;
+
+        const frame = document.createElement('div');
+        frame.className = 'p611-royal-frame';
+
+        // ===== [p611] 陳苡晴圖片來源（優先 ./p611.png，後備 ./p611.jpg）=====
+        const img = document.createElement('img');
+        img.src = './p611.png';
+        img.alt = '陳苡晴 [p611]';
+        img.addEventListener('error', () => {
+          if (!img.dataset.f1) {
+            img.dataset.f1 = '1';
+            img.src = './p611.jpg';
+          } else if (!img.dataset.f2) {
+            img.dataset.f2 = '1';
+            img.src = makeP6PlaceholderSvg('[p611]', '陳苡晴');
+          }
+        });
+
+        const nameBadge = document.createElement('span');
+        nameBadge.className = 'p611-name-badge';
+        nameBadge.textContent = '陳苡晴';
+
+        frame.appendChild(img);
+        body.appendChild(frame);
+        body.appendChild(nameBadge);
+        entrance.appendChild(body);
+        wrap.appendChild(entrance);
+        g2048DecoLayerEl.appendChild(wrap);
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 34 + Math.random() * 18;
+        chenYiQingRoyal = {
+          name: '陳苡晴',
+          tag: '[p611]',
+          side: 'right',
+          mass: 12, // 高質量主導慣性，碰撞時將其他圖片彈開
+          size,
+          x: initX,
+          y: initY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          nextTurnAt: performance.now() + 2600 + Math.random() * 2200,
+          nextFxSwitchAt: performance.now() + 6500 + Math.random() * 3500,
+          fxClass,
+          el: wrap,
+          bodyEl: body
+        };
+
+        startP6DecoLoop();
+      }
+
+      function openChimeraAchModal() {
+        chimeraAchModalOpen = true;
+        chimeraAchModal.classList.add('is-open');
+        chimeraAchModal.setAttribute('aria-hidden', 'false');
+        playCelebrationSound();
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 90,
+            spread: 105,
+            startVelocity: 38,
+            origin: { x: 0.5, y: 0.45 },
+            colors: ['#fef08a', '#34d399', '#f472b6', '#38bdf8', '#ffffff']
+          });
+        }
+      }
+
+      function closeChimeraAchModal() {
+        const wasOpen = chimeraAchModal.classList.contains('is-open');
+        let startRect = null;
+        if (wasOpen && !chimeraAchAbsorbed && chimeraAchImg) {
+          startRect = chimeraAchImg.getBoundingClientRect();
+        }
+        chimeraAchModalOpen = false;
+        chimeraAchModal.classList.remove('is-open');
+        chimeraAchModal.setAttribute('aria-hidden', 'true');
+
+        if (wasOpen && !chimeraAchAbsorbed && typeof animateAchievementIntoTrophy === 'function') {
+          chimeraAchAbsorbed = true;
+          const imgSrc = (chimeraAchImg && (chimeraAchImg.currentSrc || chimeraAchImg.src)) || './p611.png';
+          animateAchievementIntoTrophy(startRect, imgSrc);
+        }
+      }
+
+      chimeraAchCloseBtn.addEventListener('click', closeChimeraAchModal);
+      chimeraAchCloseX.addEventListener('click', closeChimeraAchModal);
+      chimeraAchModal.addEventListener('click', (e) => {
+        if (e.target === chimeraAchModal) closeChimeraAchModal();
+      });
+
+      function onLiAoShuangObtained() {
+        unlockG2048Deco(9);
+        spawnChenYiQingRoyal();
+        if (typeof unlockGlobalAchievement === 'function') {
+          unlockGlobalAchievement('chimera');
+        }
+        if (!chimeraAchShown) {
+          chimeraAchShown = true;
+          setTimeout(() => {
+            if (g2048IsOpen && !g2048QuYuanModalOpen) {
+              openChimeraAchModal();
+            }
+          }, 360);
+        }
+      }
+
+      function spawnTestLiAoShuang() {
+        if (g2048Animating) return;
+        if (g2048IsGameOver) {
+          g2048IsGameOver = false;
+          g2048GameoverOverlay.classList.add('hidden');
+        }
+
+        // 1) 優先在 5x5 隨機空格生成 Lv.9「李傲雙」方塊（帶專屬彈跳高亮特效）
+        const emptyCells = [];
+        for (let r = 0; r < G2048_SIZE; r++) {
+          for (let c = 0; c < G2048_SIZE; c++) {
+            if (!g2048Grid[r][c]) emptyCells.push({ r, c });
+          }
+        }
+
+        if (emptyCells.length > 0) {
+          const spot = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+          const vipTile = createG2048TileObj(9, spot.r, spot.c, 'vip');
+          g2048Grid[spot.r][spot.c] = vipTile;
+          if (9 > g2048MaxLevel) g2048MaxLevel = 9;
+          syncG2048Chain();
+          playPopSound();
+          onLiAoShuangObtained();
+          return;
+        }
+
+        // 2) 若 25 格已滿：替換一個非「李傲雙」(Lv.9) 且非「屈原」(Lv.11) 的方塊
+        let replaceable = [];
+        for (let r = 0; r < G2048_SIZE; r++) {
+          for (let c = 0; c < G2048_SIZE; c++) {
+            const tile = g2048Grid[r][c];
+            if (tile && tile.level !== 9 && tile.level !== 11) {
+              replaceable.push({ r, c, tile });
+            }
+          }
+        }
+        if (replaceable.length === 0) {
+          for (let r = 0; r < G2048_SIZE; r++) {
+            for (let c = 0; c < G2048_SIZE; c++) {
+              const tile = g2048Grid[r][c];
+              if (tile && tile.level !== 9) replaceable.push({ r, c, tile });
+            }
+          }
+        }
+        if (replaceable.length > 0) {
+          const target = replaceable[Math.floor(Math.random() * replaceable.length)];
+          target.tile.el.remove();
+          const vipTile = createG2048TileObj(9, target.r, target.c, 'vip');
+          g2048Grid[target.r][target.c] = vipTile;
+          if (9 > g2048MaxLevel) g2048MaxLevel = 9;
+          syncG2048Chain();
+          playPopSound();
+          onLiAoShuangObtained();
+        }
+      }
+
+      if (g2048BestCardEl) {
+        g2048BestCardEl.addEventListener('click', () => {
+          const now = Date.now();
+          g2048BestClicks.push(now);
+          g2048BestClicks = g2048BestClicks.filter((t) => now - t <= 800);
+          if (g2048BestClicks.length >= 3) {
+            g2048BestClicks = [];
+            spawnTestLiAoShuang();
+          }
+        });
+      }
 
       g2048RestartBtn.addEventListener('click', () => {
         playPopSound();
@@ -8321,6 +9392,7 @@
         p6UnlockedLevels.clear();
         p6DecoItems.length = 0;
         p6ModeCursor = 0;
+        clearChenYiQingRoyal();
         g2048DecoLayerEl.innerHTML = '';
         g2048BurstLayerEl.innerHTML = '';
         if (g2048IsOpen) {
@@ -8338,12 +9410,57 @@
         p6DecoLastTs = now;
         const bRect = g2048BoardShellEl.getBoundingClientRect();
 
+        // ===== Update Right-Side High-Mass Royal 「陳苡晴」 ([p611]) Physics Body =====
+        if (chenYiQingRoyal) {
+          const cyq = chenYiQingRoyal;
+          const rZone = getP6SafeZone('right', cyq.size);
+
+          if (now >= cyq.nextTurnAt) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 28 + Math.random() * 24;
+            cyq.vx = Math.cos(ang) * spd;
+            cyq.vy = Math.sin(ang) * spd;
+            cyq.nextTurnAt = now + 2600 + Math.random() * 2400;
+          }
+
+          cyq.x += cyq.vx * dt;
+          cyq.y += cyq.vy * dt;
+
+          // Keep 「陳苡晴」 smoothly within right-side margin (never blocking central 5x5 board)
+          if (cyq.x < rZone.minX) {
+            cyq.x = rZone.minX;
+            cyq.vx = Math.abs(cyq.vx);
+          } else if (cyq.x > rZone.maxX) {
+            cyq.x = rZone.maxX;
+            cyq.vx = -Math.abs(cyq.vx);
+          }
+          if (cyq.y < rZone.minY) {
+            cyq.y = rZone.minY;
+            cyq.vy = Math.abs(cyq.vy);
+          } else if (cyq.y > rZone.maxY) {
+            cyq.y = rZone.maxY;
+            cyq.vy = -Math.abs(cyq.vy);
+          }
+
+          // Periodically cycle random special effect on 「陳苡晴」
+          if (now >= cyq.nextFxSwitchAt) {
+            const nextFx = P611_ROYAL_FX_CLASSES[Math.floor(Math.random() * P611_ROYAL_FX_CLASSES.length)];
+            cyq.bodyEl.classList.remove(...P611_ROYAL_FX_CLASSES);
+            cyq.bodyEl.classList.add(nextFx);
+            cyq.fxClass = nextFx;
+            cyq.nextFxSwitchAt = now + 6500 + Math.random() * 3500;
+          }
+
+          cyq.el.style.transform = `translate3d(${cyq.x.toFixed(1)}px, ${cyq.y.toFixed(1)}px, 0)`;
+        }
+
         for (let i = 0; i < p6DecoItems.length; i++) {
           const item = p6DecoItems[i];
           const zone = getP6SafeZone(item.side, item.size);
 
           // Universal Rule: EVERY sticker continuously moves in random directions with periodic random steering
-          if (now >= item.nextTurnAt) {
+          const isKnockedBack = item.knockbackUntil && now < item.knockbackUntil;
+          if (!isKnockedBack && now >= item.nextTurnAt) {
             const newAngle = Math.random() * Math.PI * 2;
             const newSpeed = 28 + Math.random() * 40;
             item.speed = newSpeed;
@@ -8352,24 +9469,84 @@
             item.nextTurnAt = now + 1800 + Math.random() * 2800;
           }
 
+          // Smooth damping after being knocked away by 「陳苡晴」 so speed settles naturally
+          if (isKnockedBack) {
+            const damp = Math.pow(0.935, dt * 60);
+            item.vx *= damp;
+            item.vy *= damp;
+            item.knockbackAngle = (item.knockbackAngle || 0) + (item.knockbackSpin || 0) * dt;
+            item.knockbackSpin = (item.knockbackSpin || 0) * damp;
+          } else if (item.knockbackAngle) {
+            item.knockbackAngle *= Math.pow(0.86, dt * 60);
+            if (Math.abs(item.knockbackAngle) < 0.4) item.knockbackAngle = 0;
+          }
+
           item.x += item.vx * dt;
           item.y += item.vy * dt;
 
-          // Natural bounce inside safe side margin
+          // ===== Dominant High-Mass Elastic Collision with 「陳苡晴」 ([p611]) =====
+          if (chenYiQingRoyal) {
+            const cyq = chenYiQingRoyal;
+            const cx1 = cyq.x + cyq.size * 0.5;
+            const cy1 = cyq.y + cyq.size * 0.5;
+            const cx2 = item.x + item.size * 0.5;
+            const cy2 = item.y + item.size * 0.5;
+            let dx = cx2 - cx1;
+            let dy = cy2 - cy1;
+            let dist = Math.hypot(dx, dy);
+            const minDist = cyq.size * 0.5 + item.size * 0.48 + 8;
+
+            if (dist < minDist) {
+              if (dist < 0.01) {
+                const randA = Math.random() * Math.PI * 2;
+                dx = Math.cos(randA);
+                dy = Math.sin(randA);
+                dist = 1;
+              }
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = minDist - dist;
+
+              // Separate bodies according to mass ratio (陳苡晴 mass=12 vs other=1 -> dominates inertia)
+              item.x += nx * overlap * 0.93;
+              item.y += ny * overlap * 0.93;
+              cyq.x -= nx * overlap * 0.07;
+              cyq.y -= ny * overlap * 0.07;
+
+              // Launch collided sticker outward with lively bounce velocity + brief spin
+              const kickSpeed = 240 + Math.random() * 110;
+              const tangentKick = (Math.random() - 0.5) * 65;
+              item.vx = nx * kickSpeed - ny * tangentKick;
+              item.vy = ny * kickSpeed + nx * tangentKick;
+              item.knockbackUntil = now + 820;
+              item.knockbackSpin = (Math.random() > 0.5 ? 1 : -1) * (320 + Math.random() * 220);
+
+              // Subtle inertia recoil on high-mass 「陳苡晴」
+              cyq.vx -= nx * 10;
+              cyq.vy -= ny * 10;
+
+              if (now - p611LastBounceSfxAt > 150) {
+                p611LastBounceSfxAt = now;
+                playPopSound();
+              }
+            }
+          }
+
+          // Natural bounce inside safe side margin (keeps knocked-away stickers visibly rebounding on screen)
           if (item.x < zone.minX) {
             item.x = zone.minX;
-            item.vx = Math.abs(item.vx);
+            item.vx = Math.abs(item.vx) * (isKnockedBack ? 0.78 : 1);
           } else if (item.x > zone.maxX) {
             item.x = zone.maxX;
-            item.vx = -Math.abs(item.vx);
+            item.vx = -Math.abs(item.vx) * (isKnockedBack ? 0.78 : 1);
           }
 
           if (item.y < zone.minY) {
             item.y = zone.minY;
-            item.vy = Math.abs(item.vy);
+            item.vy = Math.abs(item.vy) * (isKnockedBack ? 0.78 : 1);
           } else if (item.y > zone.maxY) {
             item.y = zone.maxY;
-            item.vy = -Math.abs(item.vy);
+            item.vy = -Math.abs(item.vy) * (isKnockedBack ? 0.78 : 1);
           }
 
           // Extra board-overlap safeguard: if any sticker ever touches the central 5x5 board > 750ms (< 1s), push it away
@@ -8393,7 +9570,8 @@
 
           // Extra high-frequency vertical sine bobbing layered onto path in 'wave' mode
           const waveY = item.mode === 'wave' ? Math.sin(now * 0.008 + item.wavePhase) * 12 : 0;
-          item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${(item.y + waveY).toFixed(1)}px, 0)`;
+          const kbRot = item.knockbackAngle ? ` rotate(${item.knockbackAngle.toFixed(1)}deg)` : '';
+          item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${(item.y + waveY).toFixed(1)}px, 0)${kbRot}`;
 
           // Periodic animation triggers layered on top of continuous random movement
           if (item.mode === 'shatter' && now >= item.nextEffectAt) {
@@ -9961,7 +11139,7 @@
       });
 
       function dismissEntranceImmediately(spawnStageItems = false) {
-        closeOpeningLuckModal();
+        closeOpeningLuckModal(true);
         closeQuickJumpModal();
         hasOpenedGift = true;
         document.body.classList.remove('entrance-locked');
@@ -10049,6 +11227,335 @@
           jumpToTestTarget(btn.dataset.jumpTarget);
         });
       });
+
+      /* =========================================================
+       * 21. GLOBAL ACHIEVEMENTS SYSTEM (TOP-RIGHT TROPHY + [image 18] REWARD)
+       * ========================================================= */
+      const GLOBAL_ACH_STORAGE_KEY = 'cyc_global_achievements_v1';
+      const GLOBAL_ACH_CATALOG = [
+        {
+          id: 'luck',
+          title: '歐皇運氣',
+          emoji: '🍀',
+          subtitle: '居然喺lhm個詭異網頁度抽到我',
+          thumbCandidates: ['./2D7BAFCC-3A07-45A9-A90C-6053EE2B55F6.png', './image%2017.png']
+        },
+        {
+          id: 'stage',
+          title: '咁俾面啊',
+          emoji: '🏆',
+          subtitle: '快啲試晒呢個網網站每一個功能',
+          thumbCandidates: ['./image-circle-15.png', './image-circle-15.jpg']
+        },
+        {
+          id: 'blockblast',
+          title: '再沉迷blockblast啊',
+          emoji: '💥',
+          subtitle: 'cyc就算聽日論文ddl都要玩blockblast！',
+          thumbCandidates: ['./image%2013.png', './image_13.jpg']
+        },
+        {
+          id: 'chimera',
+          title: '合成獸大家庭',
+          emoji: '👑',
+          subtitle: '你估吓cyc去咗邊',
+          thumbCandidates: ['./p611.png', './p611.jpg'] // [p611] 成就縮圖替換位置
+        }
+      ];
+
+      const globalTrophyBtn = document.getElementById('global-trophy-btn');
+      const globalAchModal = document.getElementById('global-achievements-modal');
+      const achModalCloseX = document.getElementById('ach-modal-close-x');
+      const achModalCloseBtn = document.getElementById('ach-modal-close-btn');
+      const achProgressLabel = document.getElementById('ach-progress-label');
+      const achListContainer = document.getElementById('ach-list-container');
+      const achLockedTeaser = document.getElementById('ach-locked-teaser');
+      const achUltimateReward = document.getElementById('ach-ultimate-reward');
+      const achRewardImg = document.getElementById('ach-reward-img');
+      const achDownloadBtn = document.getElementById('ach-download-btn');
+
+      const globalAchUnlocked = new Set(['luck']); // 僅存於當次工作階段記憶體：重刷後僅保留第一頁自動獲得的「歐皇運氣」
+      let globalAchRewardCelebrated = false;
+
+      // Clear any previously persisted localStorage achievement state on every reload so testing always starts fresh
+      try {
+        localStorage.removeItem(GLOBAL_ACH_STORAGE_KEY);
+      } catch (_) {}
+
+      function persistGlobalAchievements() {
+        // Intentionally in-memory only (do not persist across page reloads)
+      }
+
+      // Smooth GPU-friendly fly-into-trophy absorption animation (~600ms) when closing Page 1 "歐皇運氣" modal
+      function animateAchievementIntoTrophy(startRect, imgSrc) {
+        if (!globalTrophyBtn) return;
+        const targetRect = globalTrophyBtn.getBoundingClientRect();
+        const sx = startRect && startRect.width > 0 ? startRect.left + startRect.width / 2 : window.innerWidth * 0.5;
+        const sy = startRect && startRect.height > 0 ? startRect.top + startRect.height / 2 : window.innerHeight * 0.45;
+        const tx = targetRect.left + targetRect.width / 2;
+        const ty = targetRect.top + targetRect.height / 2;
+        // Curved arc control point pulling gracefully upward-left toward the top-right trophy
+        const cx = sx + (tx - sx) * 0.42;
+        const cy = Math.min(sy, ty) - Math.max(55, Math.abs(sy - ty) * 0.25);
+
+        const orb = document.createElement('div');
+        orb.className = 'ach-fly-orb';
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = '';
+        orb.appendChild(img);
+        document.body.appendChild(orb);
+
+        // Trailing golden light motes
+        const sparks = [];
+        const sparkCount = 4;
+        for (let i = 0; i < sparkCount; i++) {
+          const sp = document.createElement('div');
+          sp.className = 'ach-fly-spark';
+          sp.style.opacity = '0';
+          document.body.appendChild(sp);
+          sparks.push({ el: sp, lag: (i + 1) * 0.085, jitterX: (Math.random() - 0.5) * 18, jitterY: (Math.random() - 0.5) * 18 });
+        }
+
+        const duration = 600;
+        const startTs = performance.now();
+
+        function quadBezier(p0, p1, p2, u) {
+          const inv = 1 - u;
+          return inv * inv * p0 + 2 * inv * u * p1 + u * u * p2;
+        }
+
+        function stepFly(now) {
+          const rawT = Math.min(1, (now - startTs) / duration);
+          // Ease-in-out cubic for silky glide accelerating smoothly into trophy
+          const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+          const x = quadBezier(sx, cx, tx, t);
+          const y = quadBezier(sy, cy, ty, t);
+          const scale = 1.04 - 0.78 * Math.pow(t, 1.15);
+          const rot = 22 * t;
+          const opacity = rawT > 0.82 ? Math.max(0, 1 - (rawT - 0.82) / 0.18) : 1;
+
+          orb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+          orb.style.opacity = opacity.toFixed(3);
+
+          sparks.forEach((sp) => {
+            const st = Math.max(0, Math.min(1, t - sp.lag));
+            if (st <= 0.01 || rawT > 0.94) {
+              sp.el.style.opacity = '0';
+              return;
+            }
+            const px = quadBezier(sx, cx, tx, st) + sp.jitterX * (1 - st);
+            const py = quadBezier(sy, cy, ty, st) + sp.jitterY * (1 - st);
+            const sScale = (1 - st * 0.55);
+            const sOp = Math.sin(st * Math.PI) * 0.92;
+            sp.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${sScale.toFixed(2)})`;
+            sp.el.style.opacity = sOp.toFixed(3);
+          });
+
+          if (rawT < 1) {
+            requestAnimationFrame(stepFly);
+          } else {
+            orb.remove();
+            sparks.forEach((sp) => sp.el.remove());
+
+            // Trophy absorbs the achievement with a crisp golden bounce & dot glow
+            globalTrophyBtn.classList.remove('is-absorbing');
+            void globalTrophyBtn.offsetWidth;
+            globalTrophyBtn.classList.add('is-absorbing', 'has-new');
+            playPopSound();
+            setTimeout(() => {
+              globalTrophyBtn.classList.remove('is-absorbing');
+            }, 520);
+          }
+        }
+
+        requestAnimationFrame(stepFly);
+      }
+
+      function renderGlobalAchievementsModal() {
+        const unlockedCount = globalAchUnlocked.size;
+        const totalCount = GLOBAL_ACH_CATALOG.length;
+        achProgressLabel.textContent = `已解鎖 ${unlockedCount} / ${totalCount} 個成就`;
+
+        achListContainer.innerHTML = '';
+        GLOBAL_ACH_CATALOG.forEach((item) => {
+          const isUnlocked = globalAchUnlocked.has(item.id);
+          const card = document.createElement('div');
+          card.className = `ach-item-card ${isUnlocked ? 'is-unlocked' : 'is-locked'}`;
+
+          const thumbBox = document.createElement('div');
+          thumbBox.className = 'ach-thumb-box';
+
+          if (isUnlocked) {
+            const img = document.createElement('img');
+            let cIdx = 0;
+            img.src = item.thumbCandidates[0];
+            img.alt = item.title;
+            img.addEventListener('error', () => {
+              cIdx += 1;
+              if (cIdx < item.thumbCandidates.length) {
+                img.src = item.thumbCandidates[cIdx];
+              } else {
+                thumbBox.innerHTML = `<span class="emoji-native text-2xl">${item.emoji}</span>`;
+              }
+            });
+            thumbBox.appendChild(img);
+          } else {
+            // Locked achievement: dark silhouette with bold question mark (no spoiler)
+            thumbBox.textContent = '?';
+          }
+
+          const info = document.createElement('div');
+          info.className = 'flex-1 min-w-0 text-left';
+
+          const titleEl = document.createElement('div');
+          if (isUnlocked) {
+            titleEl.className = 'text-sm sm:text-base font-black text-amber-100 leading-snug flex items-center gap-1.5';
+            titleEl.innerHTML = `<span class="emoji-native">${item.emoji}</span><span>${item.title}</span>`;
+          } else {
+            titleEl.className = 'text-sm sm:text-base font-black text-slate-500 tracking-widest leading-snug';
+            titleEl.textContent = '？？？';
+          }
+
+          const subEl = document.createElement('div');
+          subEl.className = isUnlocked
+            ? 'text-[11px] sm:text-xs text-slate-300/90 mt-0.5 truncate'
+            : 'text-[11px] text-slate-500 mt-0.5';
+          subEl.textContent = isUnlocked ? item.subtitle : '尚未解鎖的隱藏成就';
+
+          info.appendChild(titleEl);
+          info.appendChild(subEl);
+
+          const badge = document.createElement('span');
+          if (isUnlocked) {
+            badge.className = 'shrink-0 px-2.5 py-0.5 rounded-full bg-amber-300/20 border border-amber-300/50 text-[10px] font-black text-amber-200';
+            badge.textContent = '✓ 已獲得';
+          } else {
+            badge.className = 'shrink-0 px-2.5 py-0.5 rounded-full bg-slate-900 border border-white/10 text-[10px] font-bold text-slate-500';
+            badge.textContent = '未解鎖';
+          }
+
+          card.appendChild(thumbBox);
+          card.appendChild(info);
+          card.appendChild(badge);
+          achListContainer.appendChild(card);
+        });
+
+        const allUnlocked = unlockedCount >= totalCount;
+        if (allUnlocked) {
+          achLockedTeaser.classList.add('hidden');
+          achUltimateReward.classList.remove('hidden');
+        } else {
+          achLockedTeaser.classList.remove('hidden');
+          achUltimateReward.classList.add('hidden');
+        }
+      }
+
+      function unlockGlobalAchievement(id, silent = false) {
+        if (!GLOBAL_ACH_CATALOG.some((item) => item.id === id)) return;
+        const wasNew = !globalAchUnlocked.has(id);
+        globalAchUnlocked.add(id);
+        persistGlobalAchievements();
+        renderGlobalAchievementsModal();
+        if (wasNew || (!silent && globalAchUnlocked.size >= GLOBAL_ACH_CATALOG.length)) {
+          globalTrophyBtn.classList.add('has-new');
+        }
+      }
+
+      function openGlobalAchievementsModal() {
+        renderGlobalAchievementsModal();
+        globalTrophyBtn.classList.remove('has-new');
+        globalAchModal.classList.add('is-open');
+        globalAchModal.setAttribute('aria-hidden', 'false');
+        playPopSound();
+
+        if (globalAchUnlocked.size >= GLOBAL_ACH_CATALOG.length && !globalAchRewardCelebrated) {
+          globalAchRewardCelebrated = true;
+          if (typeof confetti === 'function') {
+            confetti({
+              particleCount: 85,
+              spread: 95,
+              startVelocity: 36,
+              origin: { y: 0.5 },
+              colors: ['#fef08a', '#f472b6', '#c084fc', '#38bdf8', '#ffffff']
+            });
+          }
+        }
+      }
+
+      function closeGlobalAchievementsModal() {
+        globalAchModal.classList.remove('is-open');
+        globalAchModal.setAttribute('aria-hidden', 'true');
+      }
+
+      globalTrophyBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (globalAchModal.classList.contains('is-open')) {
+          closeGlobalAchievementsModal();
+        } else {
+          openGlobalAchievementsModal();
+        }
+      });
+
+      achModalCloseX.addEventListener('click', closeGlobalAchievementsModal);
+      achModalCloseBtn.addEventListener('click', closeGlobalAchievementsModal);
+      globalAchModal.addEventListener('click', (e) => {
+        if (e.target === globalAchModal) closeGlobalAchievementsModal();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && globalAchModal.classList.contains('is-open')) {
+          e.preventDefault();
+          closeGlobalAchievementsModal();
+        }
+      });
+
+      // Download [image 18] cleanly on both Desktop & Mobile (HTTPS Blob + file:// fallback)
+      achDownloadBtn.addEventListener('click', async () => {
+        playPopSound();
+        const imgSrc = achRewardImg.currentSrc || achRewardImg.getAttribute('src') || './image%2018.png';
+        const fileName = 'cyc_18_icon.png';
+
+        const triggerAnchor = (href) => {
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = fileName;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        };
+
+        try {
+          const resp = await fetch(imgSrc);
+          if (!resp.ok) throw new Error('fetch failed');
+          const blob = await resp.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          triggerAnchor(blobUrl);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          return;
+        } catch (_) {}
+
+        try {
+          if (achRewardImg.complete && achRewardImg.naturalWidth > 0) {
+            const canvas = document.createElement('canvas');
+            canvas.width = achRewardImg.naturalWidth;
+            canvas.height = achRewardImg.naturalHeight;
+            canvas.getContext('2d').drawImage(achRewardImg, 0, 0);
+            const dataUrl = canvas.toDataURL('image/png');
+            triggerAnchor(dataUrl);
+            return;
+          }
+        } catch (_) {}
+
+        // Final fallback: direct anchor download
+        triggerAnchor(imgSrc);
+      });
+
+      // Initial render & persist auto-unlocked Page 1 achievement ('luck')
+      persistGlobalAchievements();
+      renderGlobalAchievementsModal();
     })();
   </script>
 </body>
